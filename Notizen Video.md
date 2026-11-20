@@ -1,4 +1,4 @@
-Mitschreiben des Videos (https://www.youtube.com/watch?v=Fvgh5AukfPQ) :
+Mitschreiben des Videos (https://www.youtube.com/watch?v=Fvgh5AukfPQ) : (Minute 10:22)
 
 <img width="1218" height="672" alt="grafik" src="https://github.com/user-attachments/assets/6c8e6ece-75bd-4302-a20c-055e12c65fa3" />
 
