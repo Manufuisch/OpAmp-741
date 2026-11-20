@@ -36,4 +36,21 @@ Bei Gleichspannung hängt der Kollektorstrom leicht von der Kollektorspannung ab
 Bei hohen Frequenzen koppeln kleine innere Kapazitäten des Transistors Signaländerungen zurück. Auch der Bias-Anschluss ist keine perfekte, völlig starre Spannungsquelle.
 Zusätzlich gibt es Kopplungen über gemeinsame Versorgungsleitungen und andere parasitäre Effekte.
 
+Basisschaltung:
 
+Kennwerte:
+
+re = Kleinsignalwiderstand:
+### kein fest eingebauter Widerstand
+
+Man nennt ihn dynamischen oder Kleinsignalwiderstand, weil er beschreibt, wie stark sich Spannung und Strom bei kleinen Änderungen um den Arbeitspunkt zueinander verhalten
+
+Der Transistor hat eine gekrümmte, exponentielle Strom-Spannungs-Kennlinie. An einem bestimmten Arbeitspunkt kann man diese Kurve für kleine Änderungen durch eine Gerade annähern. Deren Steigung hat die Einheit Ohm und lässt sich deshalb wie ein Widerstand verwenden
+
+re = Vt/Ie (Ie = unser AP)
+
+Konkret bedeutet re hier: In der Nähe des Arbeitspunkts ändert sich die Spannung am Emitter ungefähr um ... mV je ... mA Stromänderung
+
+Vt:
+In der Transistorkennlinie legt Vt fest, wie stark sich der Strom bei einer Änderung von Ube verändert.
+Legt die form und steilheit der Transistorkenlinie fest
