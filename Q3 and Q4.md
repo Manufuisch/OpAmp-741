@@ -58,28 +58,100 @@ Legt die form und steilheit der Transistorkenlinie fest
 Widerholung Basischaltung:
 
 <img width="683" height="542" alt="grafik" src="https://github.com/user-attachments/assets/b8be2104-b77c-479e-8789-599d9e270615" />
+## PNP-Basisschaltung
 
-Die Basisschaltung Zeichnet sich durch eine niedrige Eingangsimpedanz und hohe Ausgangsimpedanz aus.
-Das bedeutet der Ausgangslast wird quasi immer der Input Ie aufgezwungen, je nachdem welchen Widerstand die Last dann hat ändert sich dann die Spannung um den jeweiligen Strom zu erzwingen in unserem bsp. 100 * 1mA = 0,1 V.
-Wie groß diese Spannung maximal werden kann hängt von dem Spannungshub ("Ausgangshub") ab, dieser beschreibt wie hoch die Spannung Uc durch die angeschlossene Last werden kann ohne Signal verzerrung.
-Diese Verzerrung kann durch verschiedene eigenschaften Auftreten, einerseit darf Uc welcher durch die parallelen Widerstände Rc und Rl entsteht nicht größer als Ue (Ue > Uc) da der Transistor sonst sperrt.
-Andererseits darf der Transistor nicht in Sättigung geraten wenn die Energie am Kollektor zu groß wird und die Kennlinie des Transistors nicht mehr linear steigt.
-Eine verzerrung kann aber auch auftretten wenn das Signal in negative Richtung zu groß wird und ins negative geht der Transistor kann nur von 5V bis 0V versärken alles unter 0 wird geklippt
+### Eigenschaften
 
-Funktion:
+Die Basisschaltung hat einen niedrigen Eingangswiderstand und einen hohen Ausgangswiderstand. Sie kann deshalb einen kleinen Eingangsstrom auf eine größere Last übertragen.
 
-R1 und R2 halten die Basisspannung Ub konstant der 1,6 mF Kondensator sorgt dafür, dass das AC Signal Ub nicht verschiebt und ist eine physikalische Masse für AC.
-Re ist einerseits für die Temperaturkompensation mittels Rückkoplung gedacht andererseit oder hautpsächlich stellt er den DC Arbeitspunkt ein auf dem das Input Signal quasi Reitet.
-Rc ist hauptächlich als DC seitige masse zuständig wenn man diesen durch eine Spule ersetzt erhält man die eigenschaft das DC seitig es wie eine virtuelle masse ist, das ist aber effizienz technisch auch ein Nachteil.
-Der 1 mF kondensator Filtert das AC Signal welches anschließend zur Last geleitet wird.
-Daraus ergibt sich die funktion dass die gesamte Verstärkung über den Emitter gesteurt wird sobald ein Input Signal eingespeist wird fließt dieses über den 530 nF Kondensator welcher dafür sorgt damit der DC Offset die Quelle nicht belastet,
-hin zum Emitter dadurch steigt Ue da Ub gleich ist wird dadurch die Basis-Emitter-Spannung kleiner was dazu führt damit Ic genauso erfolgt es auch aus negativer richtung. Das ist die gesamte hauptfunktion dieser Grundschaltung!
+Der Kollektorstrom ist ungefähr so groß wie der Emitterstrom, aber ein kleines Stück kleiner:
 
-Dimensionierung:
+$$
+I_C \approx \alpha I_E
+$$
 
-Wenn keine Spule zum Einsatz kommt ist es wichtig damit Rc viel größer ist als Rl da der Strom sich immer den geringsten Widerstand folgt. Sonst würde das AC Signal auch über Rc abfließen. Der Spannungshub aus RL und Rc muss beachtet werden.
-Der DC Offset über Re sollte immer mit einer gewissen Toleranz zum Eingangssignal dimensioniert werden. Ub muss so dimensioniert werden damit im Ruhezustand Ub = Ue - Ube. Für der Zweigstrom I2 sollte um ein weites größer sein wie Ib um Toleranzen auszugleichen und den Arbeitspunkt stabil zu halten.
+Dabei ist $\alpha$ knapp kleiner als $1$. Fließt zum Beispiel ein Signalstrom von ungefähr $1\,\text{mA}$ durch eine Last von $100\,\Omega$, entsteht daran ungefähr diese Spannung:
 
+$$
+U_L=I_LR_L=(1\,\text{mA})(100\,\Omega)=0{,}1\,\text{V}
+$$
+
+Das funktioniert nur, solange der Transistor richtig arbeitet und das Signal nicht zu groß wird.
+
+### Ausgangshub und Verzerrungen
+
+Der Ausgangshub beschreibt, wie weit sich die Ausgangsspannung verändern kann, bevor das Signal verzerrt wird.
+
+Damit der PNP-Transistor normal verstärkt, muss seine Spannung ungefähr so verteilt sein:
+
+$$
+U_E>U_B>U_C
+$$
+
+Wird die Kollektorspannung zu hoch und kommt der Basisspannung zu nahe, kann der Transistor in Sättigung geraten. Wird die Spannung zwischen Emitter und Basis zu klein, sperrt der Transistor. In beiden Fällen wird das Signal verzerrt.
+
+Der Kollektor selbst bleibt im Spannungsbereich der Versorgung. Hinter dem Ausgangskondensator kann das Wechselspannungssignal aber auch unter $0\,\text{V}$ gehen. Entscheidend ist also nicht einfach, ob ein Signal unter null liegt, sondern ob der Transistor noch richtig arbeiten kann.
+
+### Funktion der Bauteile
+
+- **$R_1$ und $R_2$** stellen die Gleichspannung an der Basis ein.
+- **Der Basiskondensator $C_B$** sorgt dafür, dass die Basis für das Wechselspannungssignal möglichst fest bleibt. Für Gleichspannung ist der Kondensator kein Masseanschluss.
+- **Der Emitterwiderstand $R_E$** stellt den Gleichstrom-Arbeitspunkt ein. Steigt der Strom, steigt auch der Spannungsabfall an $R_E$. Das bremst den Stromanstieg und hilft, den Arbeitspunkt stabil zu halten.
+- **Der Kollektorwiderstand $R_C$** bietet dem Kollektorstrom einen Gleichstrompfad und beeinflusst die Kollektor-Ruhespannung. Außerdem wirkt er sich auf das Wechselspannungssignal aus.
+- **Der Eingangskondensator $C_{in}$** lässt das Wechselspannungssignal zum Emitter durch und hält Gleichspannung von der Signalquelle fern.
+- **Der Ausgangskondensator $C_{out}$** lässt das Wechselspannungssignal zur Last durch und hält den Gleichspannungs-Arbeitspunkt vom Ausgang fern.
+
+### Wie das Eingangssignal wirkt
+
+Das Eingangssignal gelangt über $C_{in}$ zum Emitter. Die Basis bleibt für das Wechselspannungssignal durch $C_B$ annähernd auf einem festen Potenzial.
+
+Beim PNP-Transistor gilt:
+
+$$
+U_{EB}=U_E-U_B
+$$
+
+Steigt die Emitterspannung, wird $U_{EB}$ größer und der Transistorstrom steigt. Sinkt die Emitterspannung, wird $U_{EB}$ kleiner und der Strom nimmt ab.
+
+Die Stromänderung am Kollektor erzeugt eine Spannungsänderung. Der Ausgangskondensator leitet den Wechselspannungsanteil davon zur Last weiter.
+
+Das Eingangssignal liegt dabei auf dem Gleichstrom-Arbeitspunkt. Es darf nicht so groß werden, dass der Transistor sperrt oder in Sättigung gerät.
+
+### Dimensionierung
+
+Wenn $R_C$ und $R_L$ für das Wechselspannungssignal beide einen Weg nach Masse bieten, teilt sich der Strom auf diese Wege auf. Ist $R_C$ deutlich größer als $R_L$, fließt mehr vom Signalstrom durch die Last:
+
+$$
+R_C \gg R_L
+$$
+
+Mit einer Spule kann man erreichen, dass der Kollektor für Gleichstrom einen Pfad hat, die Spule aber bei der Signalfrequenz einen hohen Widerstand darstellt. Der Widerstand einer Spule für ein Wechselspannungssignal ist:
+
+$$
+X_L=2\pi fL
+$$
+
+Je größer $X_L$ gegenüber dem Lastwiderstand ist, desto weniger Signalstrom fließt durch die Spule. Die Spule ersetzt aber nicht automatisch alle Aufgaben von $R_C$. Der Gleichstrom-Arbeitspunkt muss weiterhin passen.
+
+Für eine erste Näherung kann man den Emitterstrom so berechnen:
+
+$$
+I_E\approx\frac{U_{CC}-U_B-U_{EB}}{R_E}
+$$
+
+Beim PNP-Transistor liegt der Emitter im Arbeitspunkt ungefähr um $U_{EB}$ über der Basis:
+
+$$
+U_E\approx U_B+U_{EB}
+$$
+
+Für den Spannungsteiler sollte gelten, dass sein Strom deutlich größer als der Basisstrom ist. Dann verändert der Basisstrom die Basisspannung weniger stark:
+
+$$
+I_{div}\gg I_B
+$$
+
+Auch der Arbeitspunkt muss so gewählt werden, dass das Signal noch in beide Richtungen schwingen kann, ohne dass der Transistor sperrt oder in Sättigung gerät.
 ## Dimensionierung und Berechnung der PNP-Basisschaltung
 
 ### Gegebene Schaltung
@@ -463,3 +535,29 @@ Die berechneten Werte ergeben ungefähr:
 Die Werte $V_{EB}$, $\beta$, Transistor-Ausgangswiderstand und Signalverlauf hängen vom Falstad-Transistormodell ab. Die Rechnung ist daher eine Näherung und muss für genaue Werte mit dem verwendeten Transistormodell abgeglichen werden.
 
 Hinweis: Die Einheiten im Schaltbild sind in Falstad als `mF` dargestellt. $1\,\text{mF}=1000\,\mu\text{F}$.
+
+---
+
+### Q3 und Q4 als Basispaar im 741
+
+<img width="349" height="503" alt="grafik" src="https://github.com/user-attachments/assets/ed5787be-6280-40de-bf22-282ebd9d1459" />
+
+Vorab: Transistoren kann man nicht einfach wie Widerstände behandeln. Für diese vereinfachte Erklärung hilft der Vergleich aber dabei, die Stromwege in der Schaltung besser zu verstehen.
+
+Q3 und Q4 arbeiten als Basistransistoren. Ihre Basen sind miteinander verbunden und haben eine gemeinsame Vorspannung. Die Eingangssignale kommen vom Differenzpaar Q1 und Q2. Q3 und Q4 nehmen die Änderungen aus diesen beiden Zweigen auf und leiten sie an die Lastschaltung mit Q5, Q6 und Q7 weiter.
+
+Der Biaszweig um Q8 und die weiteren Bias-Transistoren stellt den Ruhestrom für die Eingangsstufe ein. Im Ruhezustand teilen Q1 und Q2 diesen Strom ungefähr gleich auf. Liegt ein Eingangssignal an, verschiebt sich die Aufteilung: Durch den einen Zweig fließt mehr Strom, durch den anderen weniger. Die gesamte Stromsumme bleibt dabei ungefähr gleich.
+
+Der Stromunterschied zwischen den beiden Zweigen ist im Ruhezustand ungefähr null. Das Eingangssignal lässt diesen Unterschied abwechselnd in die eine oder andere Richtung anwachsen. Dieser differentielle Signalanteil schwingt also um null. Die einzelnen Transistoren führen dabei weiterhin Ruhestrom; nur der Stromunterschied zwischen den Zweigen ist im Ruhezustand null.
+
+Auch die Basen von Q3 und Q4 sind miteinander verbunden. Da sich die Stromsumme durch die beiden Zweige nur wenig ändert, ändert sich auch die gemeinsame Basis-Spannung $U_B$ nur wenig. Zusätzlich hält die Bias-Schaltung diese Spannung auf dem passenden Wert.
+
+Für das Wechselspannungssignal wirkt die gemeinsame Basis deshalb fast wie ein fester Bezugspunkt. Sie ist keine echte Masse und liegt nicht unbedingt bei $0\,\text{V}$. Sie hat einen Gleichspannungswert, der sich durch das Signal nur wenig verändert. In diesem Sinn kann man sie als virtuelle AC-Masse bezeichnen.
+
+In der einfachen Basisschaltung stellt der Emitterwiderstand $R_E$ den Arbeitspunkt ein. In unserem Falstad-Beispiel sorgt er zum Beispiel für einen Emitter-Ruhestrom von ungefähr $5\,\text{mA}$. Das Eingangssignal verändert den Strom um diesen Arbeitspunkt herum.
+
+Im 741 gibt es an dieser Stelle keinen einzelnen Emitterwiderstand wie in unserem Falstad-Beispiel. Die Bias- und Stromquellenschaltung stellt stattdessen die Ruheströme der einzelnen Stufen ein. Der differentielle Signalanteil entsteht dadurch, dass Q1 und Q2 den vorhandenen Ruhestrom unterschiedlich aufteilen.
+
+Die doppelte Versorgung des 741 ermöglicht, dass Eingang und Ausgang um $0\,\text{V}$ schwingen können. Sie hebt die Ruheströme im Inneren aber nicht auf. Bei einer Einzelversorgung müsste man das Signal auf eine passende Gleichspannung legen, zum Beispiel ungefähr die halbe Versorgung. Dann kann es relativ zu dieser Spannung positiv und negativ schwingen, ohne dass die tatsächliche Spannung am Eingang unter $0\,\text{V}$ fällt.
+
+Die Transistoren im 741 liegen dicht beieinander auf demselben Chip. Dadurch verhalten sie sich bei Temperaturänderungen ähnlich, was hilft, Unterschiede zwischen ihnen klein zu halten. Ganz gleiche Eigenschaften oder einen völlig konstanten Arbeitspunkt kann man dadurch aber nicht garantieren.
