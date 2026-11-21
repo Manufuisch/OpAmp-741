@@ -1,24 +1,6 @@
 Verhalten der Transistoren Q3 und Q4:
 
-PNP-Transistoren:
-
-<img width="185" height="544" alt="grafik" src="https://github.com/user-attachments/assets/30798c9c-3482-41ec-8b17-b2f9cfdbf8c6" />
-
-Problem:
-
-Transistor ist in Sättigung bedeutung:
-
-Der Resistor Rb ist zu klein dadurch fließt soviel Strom damit der Transistor quasi ein geschlossener schalter ist und nurnoch die Resistors selbst im Stromkreis den Strom begrenzen die Verstärkung ist dann vernachlässigbar
-
-Formeln:
-
-Ib = Ic/ß
-
-Ie = Ic + Ib
-
-Ueb ~ 0,7 V für genauere infos Datasheet
-
-Common‑Base‑Stufe:
+Common‑Base‑Stufe/ Literaltransistoren:
 
 <img width="329" height="108" alt="grafik" src="https://github.com/user-attachments/assets/1154a81a-91e3-4d67-a0e3-0e47f0d3a33f" />
 
@@ -561,3 +543,11 @@ Im 741 gibt es an dieser Stelle keinen einzelnen Emitterwiderstand wie in unsere
 Die doppelte Versorgung des 741 ermöglicht, dass Eingang und Ausgang um $0\,\text{V}$ schwingen können. Sie hebt die Ruheströme im Inneren aber nicht auf. Bei einer Einzelversorgung müsste man das Signal auf eine passende Gleichspannung legen, zum Beispiel ungefähr die halbe Versorgung. Dann kann es relativ zu dieser Spannung positiv und negativ schwingen, ohne dass die tatsächliche Spannung am Eingang unter $0\,\text{V}$ fällt.
 
 Die Transistoren im 741 liegen dicht beieinander auf demselben Chip. Dadurch verhalten sie sich bei Temperaturänderungen ähnlich, was hilft, Unterschiede zwischen ihnen klein zu halten. Ganz gleiche Eigenschaften oder einen völlig konstanten Arbeitspunkt kann man dadurch aber nicht garantieren.
+
+Q3 und Q4 haben außerdem eine Schutzfunktion bei großer Eingangsdifferenzspannung. In einer einfachen Differenzstufe kann bei großer Differenz ein Eingangstransistor abschalten, während der gemeinsame Emitterknoten dem anderen Zweig folgt. Dadurch kann die Basis-Emitter-Strecke des abgeschalteten Transistors in Sperrrichtung belastet werden. Überschreitet die Spannung ihre zulässige Grenze, kann die Basis-Emitter-Strecke durchbrechen und der Transistor beschädigt werden. 
+
+Zum Beispiel: Liegt die eine Basis bei \(0\,\text{V}\) und die andere bei \(6\,\text{V}\), wäre der gemeinsame Emitterknoten grob bei \(5{,}4\,\text{V}\). Am gesperrten Transistor lägen dann etwa \(5{,}4\,\text{V}\) rückwärts über Basis und Emitter. Die Basis-Emitter-Strecke ist empfindlich: Wird ihre zulässige Sperrspannung überschritten, kommt es zum Durchbruch und der Transistor kann Schaden nehmen. TI zeigt diesen Mechanismus an einem vereinfachten Beispiel mit \(5\,\text{V}\) Basis-Emitter-Durchbruchspannung; zusammen mit der vorwärts gerichteten \(V_{BE}\) von etwa \(0{,}6\,\text{V}\) ergibt sich dort eine Grenze von ungefähr \(5{,}6\,\text{V}\) Differenzeingangsspannung.
+
+In der hier beschriebenen Kaskodenstruktur liegen komplementäre Lateraltansistoren in Reihe mit den Eingangstransistoren. Ihre Basis-Emitter-Strecken besitzen eine höhere Durchbruchspannung und können deshalb einen größeren Teil der Spannungsbelastung aufnehmen. Dadurch kann die Eingangsstufe eine größere Differenzspannung überstehen, bevor die empfindlichen Eingangstransistoren beschädigt werden. Das ist keine präzise Spannungsbegrenzung und kein normaler Betriebsbereich: Die Transistoren sollen nicht dauerhaft im Durchbruch arbeiten.
+
+Für einen diskreten Nachbau ist deshalb die Basis-Emitter-Sperrspannung \(V_{EBO}\) der gewählten Transistoren relevant. Sie darf nicht mit der Kollektor-Emitter-Spannung \(V_{CEO}\) verwechselt werden. Außerdem sollte man eine Sicherheitsreserve zur Datenblattgrenze einplanen. Die ±30 V, die TI für den LM741 als absolute Differenzeingangsgrenze angibt, gelten für den integrierten LM741 und lassen sich nicht automatisch auf einen diskreten Nachbau übertragen.
