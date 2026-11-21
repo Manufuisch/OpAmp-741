@@ -54,3 +54,32 @@ Konkret bedeutet re hier: In der Nähe des Arbeitspunkts ändert sich die Spannu
 Vt:
 In der Transistorkennlinie legt Vt fest, wie stark sich der Strom bei einer Änderung von Ube verändert.
 Legt die form und steilheit der Transistorkenlinie fest
+
+Widerholung Basischaltung:
+
+<img width="683" height="542" alt="grafik" src="https://github.com/user-attachments/assets/b8be2104-b77c-479e-8789-599d9e270615" />
+
+Die Basisschaltung Zeichnet sich durch eine niedrige Eingangsimpedanz und hohe Ausgangsimpedanz aus.
+Das bedeutet der Ausgangslast wird quasi immer der Input Ie aufgezwungen, je nachdem welchen Widerstand die Last dann hat ändert sich dann die Spannung um den jeweiligen Strom zu erzwingen in unserem bsp. 100 * 1mA = 0,1 V.
+Wie groß diese Spannung maximal werden kann hängt von dem Spannungshub ("Ausgangshub") ab, dieser beschreibt wie hoch die Spannung Uc durch die angeschlossene Last werden kann ohne Signal verzerrung.
+Diese Verzerrung kann durch verschiedene eigenschaften Auftreten, einerseit darf Uc welcher durch die parallelen Widerstände Rc und Rl entsteht nicht größer als Ue (Ue > Uc) da der Transistor sonst sperrt.
+Andererseits darf der Transistor nicht in Sättigung geraten wenn die Energie am Kollektor zu groß wird und die Kennlinie des Transistors nicht mehr linear steigt.
+Eine verzerrung kann aber auch auftretten wenn das Signal in negative Richtung zu groß wird und ins negative geht der Transistor kann nur von 5V bis 0V versärken alles unter 0 wird geklippt
+
+Funktion:
+
+R1 und R2 halten die Basisspannung Ub konstant der 1,6 mF Kondensator sorgt dafür, dass das AC Signal Ub nicht verschiebt und ist eine physikalische Masse für AC.
+Re ist einerseits für die Temperaturkompensation mittels Rückkoplung gedacht andererseit oder hautpsächlich stellt er den DC Arbeitspunkt ein auf dem das Input Signal quasi Reitet.
+Rc ist hauptächlich als DC seitige masse zuständig wenn man diesen durch eine Spule ersetzt erhält man die eigenschaft das DC seitig es wie eine virtuelle masse ist, das ist aber effizienz technisch auch ein Nachteil.
+Der 1 mF kondensator Filtert das AC Signal welches anschließend zur Last geleitet wird.
+Daraus ergibt sich die funktion dass die gesamte Verstärkung über den Emitter gesteurt wird sobald ein Input Signal eingespeist wird fließt dieses über den 530 nF Kondensator welcher dafür sorgt damit der DC Offset die Quelle nicht belastet,
+hin zum Emitter dadurch steigt Ue da Ub gleich ist wird dadurch die Basis-Emitter-Spannung kleiner was dazu führt damit Ic genauso erfolgt es auch aus negativer richtung. Das ist die gesamte hauptfunktion dieser Grundschaltung!
+
+Dimensionierungsregeln:
+
+Wenn keine Spule zum Einsatz kommt ist es wichtig damit Rc viel größer ist als Rl da der Strom sich immer den geringsten Widerstand folgt. Sonst würde das AC Signal auch über Rc abfließen. Der Spannungshub aus RL und Rc muss beachtet werden.
+Der DC Offset über Re sollte immer mit einer gewissen Toleranz zum Eingangssignal dimensioniert werden. Ub muss so dimensioniert werden damit im Ruhezustand Ub = Ue - Ube. Für der Zweigstrom I2 sollte um ein weites größer sein wie Ib um Toleranzen auszugleichen und den Arbeitspunkt stabil zu halten.
+
+$$
+I_B = \frac{I_C}{\beta}
+$$
