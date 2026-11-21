@@ -46,9 +46,34 @@ current mirror:
 
 provide the current for the differential pair
 
-acting in the input stage as an active load instead of using resistors
+acting in the input stage as an active load instead of using resistors because it would be ineficcent on a tiny silicon chip
+
+Push Pull Stage:
+
+The current form Q1 is mirrored into the current mirror the current form Q2 flows into the same point and gets subtraced from the other -> Push Pull action
+
+When the input voltage difference causes more current to flow through Q1 and less through Q2 the output of this stage changes significantly
+
+converts the differential current into a single ended voltage output, also provides some voltage gain itself
+
+Genial -> high gain on little space because resistors need a lot of space transistors as active loads not
 
 convert the collector currents of Q1 and Q2 into voltage -> Q3 and Q4 = active load:
 
-
 resistors would be inefficient on a tiny silicon chip
+
+Output Stage:
+
+if the input stage was the sensitive ear, this stage is the mighty voice
+
+Task: take the small voltage signal from input stage and amlify it tremendously
+
+<img width="551" height="692" alt="grafik" src="https://github.com/user-attachments/assets/1b31d45d-5551-44fd-88e5-c446d178f2d6" />
+
+high gain amplifier build around a single transistor Q17
+
+configured as a common-emitter-amplifier
+
+The output from the active load of the input stage is fed into the base of 
+
+Video: 12:55
