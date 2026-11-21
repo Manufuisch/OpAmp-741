@@ -2,6 +2,8 @@
 
 Dieses Projekt bezieht sich auf den Nachbau eines 741
 
+Aktueller Stan: Informationsauswertung
+
 Zeitraum: 3 Wochen
 
 Start: 2026-11-20
