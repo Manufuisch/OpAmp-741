@@ -43,3 +43,9 @@ $$
 
 ### Widlar Stromspiegel
 
+<img width="331" height="428" alt="grafik" src="https://github.com/user-attachments/assets/65b23b18-5311-4c98-a29d-35fe84c0c29c" />
+
+Die Grundfunktion des einfachen Stromspiegels bleibt erhalten, jedoch wird zusätzlich in zu dem Laststeuernden Transistor am Emitter ein Widerstand hinzugefügt.
+Dies führt dazu, dass die Basis-Emitter-Spannung verkleinert wird und damit auch der Kollektorstrom, jedoch besteht weiterhin ein Verhältnis zwischen den beiden Kollektorströmen.
+Also mithilfe des Kollektorstrom des rechten Transistors wird weiterhin der Kollektorstrom des Lasttransistors gesteuert. Die Kollektorströme sind nur eben nicht mehr gleich groß, 
+sondern in einem Verhältnis zueinander.
