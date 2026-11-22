@@ -5,7 +5,7 @@
 Der Stromspiegel besteht aus zwei paarweise gleichen Transistoren, deren Basis-
 Emitterstrecken parallel geschaltet sind. Bei einem der beiden Transistoren (T2) sind
 Kollektor- und Basisanschluss verbunden; der Transistor arbeitet mit UCB = 0 V und
-UCE = UBE an der Sättigungsgrenze.
+UCE = UBE an der Sättigungsgrenze (Uce -> 0).
 Fast die gesamte Versorgungsspannung liegt an dem Widerstand Rk; diese konstante
 Spannung bewirkt zusammen mit Rk den konstanten Strom Ik.
 Der Strom Ik teilt sich auf in den Kollektorstrom IC2 des Transistors T2 und in den Basisstrom
