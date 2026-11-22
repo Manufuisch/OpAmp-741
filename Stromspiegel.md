@@ -40,3 +40,6 @@ Berechnung differentieller Widerstand rce:
 $$
 R_a = r_{CE} = \frac{\Delta U_{CE}}{\Delta I_C}
 $$
+
+### Widlar Stromspiegel
+
