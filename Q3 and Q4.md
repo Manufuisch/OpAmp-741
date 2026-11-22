@@ -12,7 +12,7 @@ Q3 und Q4 sind quasi Impedanzwandler für Stromsignale ("Strompuffer") sie sind 
 
 Fragen meinerseits:
 
-warum wird durch die ungewünschte rückgabe der quasi signalumwandlung von Q5 - Q7 nur verringert und nicht komplett eleminiert?
+warum wird durch die ungewünschte rückgabe der quasi signalumwandlung von Q5 - Q7 nur verringert und nicht komplett eleminiert? 
 
 Bei Gleichspannung hängt der Kollektorstrom leicht von der Kollektorspannung ab. Ändert Q5–Q7 diese Spannung, kann sich dadurch der Strom durch Q3 oder Q4 ein wenig ändern.
 Bei hohen Frequenzen koppeln kleine innere Kapazitäten des Transistors Signaländerungen zurück. Auch der Bias-Anschluss ist keine perfekte, völlig starre Spannungsquelle.
