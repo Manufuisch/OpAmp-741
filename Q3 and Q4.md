@@ -530,17 +530,29 @@ Q3 und Q4 arbeiten als Basistransistoren. Ihre Basen sind miteinander verbunden 
 
 Der Biaszweig um Q8 und die weiteren Bias-Transistoren stellt den Ruhestrom für die Eingangsstufe ein. Im Ruhezustand teilen Q1 und Q2 diesen Strom ungefähr gleich auf. Liegt ein Eingangssignal an, verschiebt sich die Aufteilung: Durch den einen Zweig fließt mehr Strom, durch den anderen weniger. Die gesamte Stromsumme bleibt dabei ungefähr gleich.
 
-Der Stromunterschied zwischen den beiden Zweigen ist im Ruhezustand ungefähr null. Das Eingangssignal lässt diesen Unterschied abwechselnd in die eine oder andere Richtung anwachsen. Dieser differentielle Signalanteil schwingt also um null. Die einzelnen Transistoren führen dabei weiterhin Ruhestrom; nur der Stromunterschied zwischen den Zweigen ist im Ruhezustand null.
-
 Auch die Basen von Q3 und Q4 sind miteinander verbunden. Da sich die Stromsumme durch die beiden Zweige nur wenig ändert, ändert sich auch die gemeinsame Basis-Spannung $U_B$ nur wenig. Zusätzlich hält die Bias-Schaltung diese Spannung auf dem passenden Wert.
 
-Für das Wechselspannungssignal wirkt die gemeinsame Basis deshalb fast wie ein fester Bezugspunkt. Sie ist keine echte Masse und liegt nicht unbedingt bei $0\,\text{V}$. Sie hat einen Gleichspannungswert, der sich durch das Signal nur wenig verändert. In diesem Sinn kann man sie als virtuelle AC-Masse bezeichnen.
+Für das Wechselspannungssignal wirkt die gemeinsame Basis deshalb fast wie ein fester Bezugspunkt. Sie ist keine echte Masse und liegt nicht unbedingt bei $0\,\text{V}$. Sie hat einen Gleichspannungswert, der sich durch das Signal nur wenig verändert. In diesem Sinn kann man sie als virtuelle AC-Masse bezeichnen. Jedoch ist zu beachten damit das Bias hauptsächlich den Stromfluss stabil hält, jedoch kann der Stromfluss Ib trotzdem nicht perfekt gehalten werden wodurch er im AC Betrieb sehr leicht
+mitschwingt. Da Ub am Kollektor von Q10 entsteht und dieser als Stromspiegel verschalten ist, ist dessen Kollektor-Emitter-Strecke hochohmig wodurch der Kollektor sehr empfindlich auf kleine Stromschwankungen reagiert welche demensprechend zu größeren
+Spannungschwankungen von Ub führen können. Solange die Potentialdifferenz zwischen dem AC Signal am Emitter von Q3 und Q4 und deren Ub jedoch groß genug bleibt ist das nich sonderlich schlimm.
 
 In der einfachen Basisschaltung stellt der Emitterwiderstand $R_E$ den Arbeitspunkt ein. In unserem Falstad-Beispiel sorgt er zum Beispiel für einen Emitter-Ruhestrom von ungefähr $5\,\text{mA}$. Das Eingangssignal verändert den Strom um diesen Arbeitspunkt herum.
 
 Im 741 gibt es an dieser Stelle keinen einzelnen Emitterwiderstand wie in unserem Falstad-Beispiel. Die Bias- und Stromquellenschaltung stellt stattdessen die Ruheströme der einzelnen Stufen ein. Der differentielle Signalanteil entsteht dadurch, dass Q1 und Q2 den vorhandenen Ruhestrom unterschiedlich aufteilen.
 
 Die doppelte Versorgung des 741 ermöglicht, dass Eingang und Ausgang um $0\,\text{V}$ schwingen können. Sie hebt die Ruheströme im Inneren aber nicht auf. Bei einer Einzelversorgung müsste man das Signal auf eine passende Gleichspannung legen, zum Beispiel ungefähr die halbe Versorgung. Dann kann es relativ zu dieser Spannung positiv und negativ schwingen, ohne dass die tatsächliche Spannung am Eingang unter $0\,\text{V}$ fällt.
+
+Die Transistoren im 741 liegen dicht beieinander auf demselben Chip. Dadurch verhalten sie sich bei Temperaturänderungen ähnlich, was hilft, Unterschiede zwischen ihnen klein zu halten. Ganz gleiche Eigenschaften oder einen völlig konstanten Arbeitspunkt kann man dadurch aber nicht garantieren.
+
+### Schutz bei großer Eingangsdifferenz
+
+Bei einer einfachen Differenzstufe mit gemeinsamem Emitterknoten kann eine große Eingangsdifferenz dazu führen, dass ein Transistor leitet und der andere sperrt. Der gemeinsame Emitterknoten folgt dann ungefähr dem leitenden Transistor. Die Basis-Emitter-Strecke des gesperrten Transistors kann dadurch in Sperrrichtung belastet werden. Wird ihre zulässige Sperrspannung überschritten, kann sie durchbrechen und beschädigt werden.
+
+Zum Beispiel: Liegt die eine Basis bei 0 V und die andere bei 6 V wäre der gemeinsame Emitterknoten grob bei 5,4 V. Am gesperrten Transistor lägen dann etwa 5,4 V rückwärts über Basis und Emitter. Die Basis-Emitter-Strecke ist empfindlich: Wird ihre zulässige Sperrspannung überschritten, kommt es zum Durchbruch und der Transistor kann Schaden nehmen. TI zeigt diesen Mechanismus an einem vereinfachten Beispiel mit 5 V Basis-Emitter-Durchbruchspannung; zusammen mit der vorwärts gerichteten Ube von etwa 0,6 V ergibt sich dort eine Grenze von ungefähr 5,6 V Differenzeingangsspannung.
+
+Q3 und Q4 helfen, die Eingangstransistoren vor dieser Belastung zu schützen: Als laterale PNP-Transistoren besitzen sie eine höhere Basis-Emitter-Durchbruchspannung und liegen in Reihe mit Q1 und Q2. Dadurch kann die Eingangsstufe eine größere Differenzspannung überstehen, ohne dass die empfindlicheren Basis-Emitter-Strecken von Q1 und Q2 durchbrechen. Das ist keine präzise Spannungsbegrenzung; die Transistoren sollen nicht dauerhaft im Durchbruch arbeiten.
+
+Für einen diskreten Nachbau ist dafür der Datenblattwert \(V_{EBO}\) relevant, also die zulässige Basis-Emitter-Sperrspannung. Er ist nicht mit \(V_{CEO}\), der Kollektor-Emitter-Spannungsfestigkeit, gleichzusetzen. Außerdem sind die lateralen Transistoren im Chip spezielle Bauelemente; gewöhnliche diskrete PNP-Transistoren sind nicht automatisch gleichwertig. TI gibt für den integrierten LM741 eine maximale Differenzeingangsspannung von \(\pm30\,\text{V}\) an. Das ist ein absoluter Grenzwert des ICs und gilt nicht automatisch für einen diskreten Nachbau.er $0\,\text{V}$ fällt.
 
 Die Transistoren im 741 liegen dicht beieinander auf demselben Chip. Dadurch verhalten sie sich bei Temperaturänderungen ähnlich, was hilft, Unterschiede zwischen ihnen klein zu halten. Ganz gleiche Eigenschaften oder einen völlig konstanten Arbeitspunkt kann man dadurch aber nicht garantieren.
 
