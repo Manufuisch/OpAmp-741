@@ -16,7 +16,14 @@ Begrenzung durch die Werte iB = 0, iC = 0, uBE = 0 und uCE = 0 möglich wird.
 Die gleichstrommäßig eingestellten Werte der Ströme IC , IB , IE und der Spannungen UCE ,
 UBE und UCB stellen den Arbeitspunkt des Transistors dar.
 
-#### Einstellung Ib & Ube:
+#### Anforderungen an die Stabilität des Arbeitspunktes
+
+- Der Arbeitspunkt soll bei variablen Umgebungsbedingungen unverändert bleiben.
+- Der Arbeitspunkt soll sich nicht zeitabhängig ändern.
+- Der Arbeitspunkt soll bei gleichen Schaltungen (Serienfertigung) jeweils gleich sein.
+- Der Arbeitspunkt soll beim Austausch von Bauteilen (Reparatur) gleich bleiben.
+
+#### Einprägung Ube:
 
 Um einen konstanten Ic und damit auch Uce einzustellen, muss hauptsächlich Ube eingeprägt werden. Ib stellt sich dann durch die Verstärkung des Transistors und dem dementsprechenden Ic ein.
 Das Ziel des Spannungsteiler ist es Ube so unabhängig wie möglich von Ib zu machen.
@@ -32,4 +39,12 @@ Jedoch führt das auch dazu damit der Transistor im Leerlauf mehr Zweigstrom I2 
 
 Um Ic mittels Ube einzustellen wird jedoch die Spannungssteuerkennlinie Ic= f(Ube) benötigt.
 
-Mathematisch ist das Verhältnis nur für Kleinsignale rund um den Arbeitspunkt darzustellen
+Mathematisch ist das Verhältnis nur für Kleinsignale rund um den Arbeitspunkt darzustellen mittels Kleinsignalwiderstand.
+
+Bei Einprägung der Basis-Emitter-Spannung ist die Stabilität des Arbeitspunktes trotzdem gering.
+
+Wenn sich die Temperatur oder der verwendete Transistor ändert, kann sich die Kennlinie verschieben. Bei derselben eingeprägten Ube kann dann ein deutlich anderer Ic fließen. Umgekehrt braucht ein anderer Transistor oder ein wärmerer Transistor für denselben Ic eine andere Basis-Emitter-Spannung.
+
+#### Störfaktoren 
+
+
