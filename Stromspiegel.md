@@ -43,7 +43,7 @@ $$
 
 ### Widlar Stromspiegel
 
-<img width="470" height="679" alt="Widlar_Stromspiegel" src="https://github.com/user-attachments/assets/a4f31bbd-ff86-47db-aedf-b37e0ea79f11" />
+<img width="521" height="601" alt="Widlar_Stromspiegel" src="https://github.com/user-attachments/assets/ff78bb82-0391-451a-974c-ab821b0aac46" />
 
 Die Grundfunktion des einfachen Stromspiegels bleibt erhalten, jedoch wird zusätzlich an Transistor Q2 am Emitter ein Widerstand hinzugefügt.
 Dies führt dazu, dass die Basis-Emitter-Spannung (= Ube_2) verkleinert wird und damit auch der Kollektorstrom (=Ic_2), jedoch besteht weiterhin ein Verhältnis zwischen den beiden Kollektorströmen der Transistoren Q1 und Q2.
