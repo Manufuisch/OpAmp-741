@@ -34,11 +34,11 @@ Zwischen Eingangs- und Ausgangssignal besteht wie bei jeder Emitterschaltung ein
 
 Für das Ausgangssignal arbeitet der Transistor K1 in Emitterschaltung mit dem Kollektorwiderstand als Arbeitswiderstand.
 Der Transistor K2 wird vom Emittersignal des K1 angesteuert. Für ihn wäre K1 eher eine Kollektorschaltung.
-Da die Basis des rechten Zweigs auf Signalmasse liegt und die Ansteuerung am Emitter erfolgt, arbeitet K2 aber in Basisschaltung ohne Phasendrehung.
+Da die Basis des rechten Zweigs auf Signalmasse liegt und die Ansteuerung am Emitter erfolgt, arbeitet K2 aber in Basisschaltung ohne Phasendrehung. 
 
-Für den angesteuerten Transistor K1 ist die niederohmige Eingangsimpedanz der Basisschaltung K2 der eigentlich wirksame Emitterwiderstand.
-Da 
-Die Signalverstärkung der Emitterschaltung wird folglich nicht durch die Stromgegenkopplung des hochohmigen RE Emitterwiderstands gemindert. 
+Eine vergleichbare Arbeitsweise ergibt sich, wenn links die Basis des K1 auf Masse liegt und die Ansteuerung an der Basis von K2 erfolgt. 
+
+
 
 Dimensionierung/ Layout:
 
