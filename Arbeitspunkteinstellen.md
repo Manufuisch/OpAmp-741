@@ -101,7 +101,7 @@ $$
 R_E &= \frac{U_{RE}}{-I_E} \approx \frac{U_{RE}}{I_C}
 &\qquad
 R_C &= \frac{U_S-U_{CE}-U_{RE}}{I_C}
-\\[6pt]
+&\qquad
 R_1 &= \frac{U_S-U_{BE}-U_{RE}}{I_{R_2}+I_B}
 &\qquad
 R_2 &= \frac{U_{BE}+U_{RE}}{I_{R_2}}
@@ -134,6 +134,7 @@ $\Delta\vartheta$ : Temperaturänderung. Zum Beispiel sind 25 Grad bis 65 Grad e
 $\Delta I_C$: max. Änderung des Kollektorstroms.
 
 Beispielrechnung (max. $\Delta I_C$: 5%):
+
 $$
 -\left(-2\cdot10^{-3}\,\frac{\mathrm{V}}{\mathrm{K}}\right)
 \cdot\frac{40\,\mathrm{K}}{0{,}05\cdot0{,}6\cdot10^{-3}\,\mathrm{A}}
