@@ -66,6 +66,104 @@ Bei zwei gleichphasigen Eingangssignalen mit unterschiedlichen Amplituden sind b
 Jeder Kollektor liefert ein Ausgangssignal gegen Masse. Bei gleichen Transistoren und Kollektorwiderständen sind die beiden Signale bei einer reinen Differenzansteuerung ungefähr gleich groß, aber gegenphasig: Wenn die Spannung an OUT1 fällt, steigt sie an OUT2.
 
 Der Kollektorwiderstand beeinflusst die Spannungsverstärkung: Ein größerer $R_C$ erzeugt bei derselben Stromänderung eine größere Änderung der Kollektorspannung. Gleichzeitig verändert $R_C$ aber auch den Kollektor-Ruhewert. Deshalb müssen gewünschte Verstärkung und verfügbarer Ausgangshub gemeinsam berücksichtigt werden.
+
+## Gleichtaktverstärkung und Gleichtaktunterdrückung
+
+### Gleichtaktbetrieb
+
+Beim Gleichtaktbetrieb liegt an beiden Eingängen dasselbe Signal an. Die Differenz zwischen den Eingängen bleibt dabei null:
+
+$$
+u_d=u_{B1}-u_{B2}=0
+$$
+
+Ein idealer Differenzverstärker erzeugt dadurch keine Differenz-Ausgangsspannung. In einer realen Schaltung kann sich die Spannung an einem einzelnen Kollektorausgang trotzdem verändern.
+
+### Gleichtaktverstärkung
+
+Die Gleichtaktverstärkung $A_{cm}$ beschreibt, wie stark sich der Ausgang ändert, wenn sich beide Eingangsspannungen gemeinsam ändern:
+
+$$
+A_{cm}=\frac{\Delta u_{a,cm}}{\Delta u_{cm}}
+$$
+
+Eine kleine Gleichtaktverstärkung bedeutet, dass ein gemeinsames Signal an beiden Eingängen nur eine kleine Ausgangsänderung verursacht.
+
+Zum Vergleich beschreibt die Differenzverstärkung $A_d$, wie stark sich der Ausgang bei einer Änderung der Differenz zwischen den Eingängen ändert:
+
+$$
+A_d=\frac{\Delta u_{a,d}}{\Delta u_d}
+$$
+
+### Gleichtaktunterdrückung (CMRR)
+
+Die Gleichtaktunterdrückung, englisch *Common-Mode Rejection Ratio* (CMRR), vergleicht die Differenzverstärkung mit der Gleichtaktverstärkung:
+
+$$
+\mathrm{CMRR}=\left|\frac{A_d}{A_{cm}}\right|
+$$
+
+Sie sagt aus, **wie viel stärker der Verstärker auf einen Unterschied zwischen den Eingängen reagiert als auf eine gemeinsame Änderung beider Eingänge**.
+
+Man kann die CMRR auch anschaulich bestimmen, indem man zwei Fälle vergleicht:
+
+1. Man legt eine Differenzspannung an und misst die Ausgangsspannung.
+2. Dann legt man an beide Eingänge dieselbe Gleichtaktspannung an und sucht den Wert, der ungefähr dieselbe Ausgangsspannung erzeugt.
+
+Wenn dabei dieselbe Ausgangsspannung entsteht, gilt näherungsweise:
+
+$$
+\mathrm{CMRR}\approx\frac{U_{cm}}{U_d}
+$$
+
+Erzeugen beispielsweise $10\,\text{mV}$ Differenzspannung und $2{,}7\,\text{V}$ Gleichtaktspannung ungefähr dieselbe Ausgangsspannung, dann gilt:
+
+$$
+\mathrm{CMRR}\approx\frac{2{,}7\,\text{V}}{10\,\text{mV}}=270
+$$
+
+Der Verstärker reagiert in diesem Beispiel etwa 270-mal stärker auf das Differenzsignal als auf das Gleichtaktsignal.
+
+Die CMRR wird oft in Dezibel angegeben:
+
+$$
+\mathrm{CMRR}_{\mathrm{dB}}=20\log_{10}(\mathrm{CMRR})
+$$
+
+Für eine CMRR von 270 ergibt sich ungefähr $49\,\text{dB}$. Ein größerer dB-Wert bedeutet eine bessere Unterdrückung von Gleichtaktsignalen.
+
+### Warum verbessert eine Schwanzstromquelle die CMRR?
+
+Ein gemeinsamer Emitterwiderstand lässt den Gesamtstrom durch die beiden Transistoren mit der Spannung am Emitterknoten etwas variieren. Dadurch kann ein Gleichtaktsignal die Ströme und Kollektorspannungen verändern.
+
+Ein Stromspiegel wird häufig als Schwanzstromquelle anstelle dieses Widerstands verwendet. Er hält den Gesamtstrom möglichst konstant. Bei einem Gleichtaktsignal bewegen sich beide Basisspannungen gemeinsam; die Schwanzstromquelle verhindert, dass sich dadurch der Gesamtstrom stark ändert. Die Gleichtaktverstärkung wird kleiner und die CMRR steigt.
+
+Für kleine Signale kann der Ausgangswiderstand der Schwanzstromquelle als großer dynamischer Widerstand $R_T$ betrachtet werden. Näherungsweise gilt für einen einzelnen Kollektorausgang:
+
+$$
+A_{cm}\approx-\frac{R_C}{2R_T}
+$$
+
+Je größer $R_T$, desto kleiner wird $A_{cm}$. Ein realer Stromspiegel hat jedoch einen endlichen Ausgangswiderstand, daher ist die Gleichtaktverstärkung nicht exakt null.
+
+### Dynamischer Basis-Emitter-Widerstand $r_{BE}$
+
+Der dynamische Basis-Emitter-Widerstand beschreibt, wie stark sich der Basisstrom bei einer kleinen Änderung der Basis-Emitter-Spannung ändert. Am Arbeitspunkt gilt:
+
+$$
+r_{BE}=\frac{\Delta U_{BE}}{\Delta I_B}
+$$
+
+Für einen Bipolartransistor im normalen Verstärkerbetrieb kann man ihn näherungsweise berechnen mit:
+
+$$
+r_{BE}\approx\frac{\beta U_T}{I_C}
+$$
+
+Dabei ist $I_C$ der Kollektor-Ruhestrom, $\beta$ die Stromverstärkung am Arbeitspunkt und $U_T$ die Temperaturspannung. Bei Raumtemperatur beträgt $U_T$ ungefähr $25{,}9\,\text{mV}$.
+
+$r_{BE}$ ist ein Kleinsignalwert am Arbeitspunkt. Er ist nicht einfach der Quotient aus der absoluten Basis-Emitter-Spannung und dem Basisstrom.
+
 Dimensionierung/ Layout:
 
 Falls vorhanden sollte der Emitterwiderstand hochohmig sein, um der Schaltung einen Konstantstrom einzuprägen.
@@ -108,8 +206,13 @@ gm = 1 mA/ 25,9 mV; gm = 38,61 mS
 
 Av = 38,61 mS * 7,75 kOhm/2; Av = 150
 
-Up1: 150 * 30 mV = 4,5 V; 4,5 V + 7,25 V = 11,75 V 
-Up2: 150 * 50 mV = 7,5 V; 7,5 V + 7,25 V = 14,75V
+Up1: 150 * 20 mV = 3 V; 3 V + 7,25 V = 10,25 V 
+
+Gleichtaktverstärkung:
+VuG = -(7,75 kOhm/2 * 7.15kOhm); VuG = -0,541
+
+G = 330 * (7,15 kOhm/ 
+
 
 Updiff: 7,5 V -4,5 V = 3 V
 
