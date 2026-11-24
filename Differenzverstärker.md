@@ -23,42 +23,136 @@ Mit symmetrischen DC-Betriebsspannungen liegen die nicht angesteuerten Eingänge
 Die Eingangssignale können ohne Koppelkondensatoren direkt angelegt werden.
 Der Differenzverstärker verstärkt folglich auch DC-Signale. 
 
-Ruhezustand:
+## Ruhezustand und Arbeitspunkt
 
-Im Ruhezustand befinden sich die beiden Eingänge auf Massepotential. Falls der Differenzverstärker mit symetrischer Versorgungsspannung betrieben wird, 
-hat der Emitter ein kleineres Potential als die Basis. Dadurch stellt sich eine Basis-Emitter-Spannung ein, diese ist Abhängig von dem jeweils eingestellten Kollektorstrom.
-Zur Dimensionierung des Arbeitspunktes sind hauptsächlich der gewählte Ic der beiden Transistoren und deren Uc entscheidend.
-Ic sollte niedrig gewählt werden, damit der Einfluss der thermischen Effekte reduziert wird. Zudem ermöglichen niedrige Ströme bessere Energieeffizienz.
-Uc entscheided hingegen über den Spannungshub der Verstärker Stufe er wird normalerweise in der mitte zwischen der Positiven Versorgunspannung und Ube der Transistoren gewählt.
-Es ist jedoch zu beachten damit das Verstärkte Signal nicht kleiner als die Basis-Emitter-Spannung um Sättigung zu vermeiden.
-Anschließend schwingen die Verstärkten Signale am Kollektor um den eingestellten Uc herum.
+Bei symmetrischer Versorgung und ohne Eingangssignal liegen beide Basen im Ruhezustand auf Massepotenzial. Bei zwei NPN-Transistoren liegt der gemeinsame Emitterknoten unterhalb der Basen. Dadurch sind die Basis-Emitter-Strecken in Durchlassrichtung gepolt.
 
-Funktion Differenzansteuerung:
+Die Basis-Emitter-Spannung $U_{BE,Q}$ hängt vom Arbeitspunkt, vom Transistor und von der Temperatur ab. Für eine erste Abschätzung kann ein ungefährer Wert angenommen werden. Der Arbeitspunkt wird hauptsächlich durch den gewünschten Kollektorstrom $I_{C,Q}$ und die gewünschte Kollektorspannung $U_{C,Q}$ bestimmt.
 
-Es gibt zwei Eingänge Q1 als nichtinvertierender und Q2 als invertierender Eingang, die Schaltung kann in AC wie auch im DC Betrieb verwendet werden.
+Für gleiche Transistoren und gleiche Kollektorwiderstände gilt im Ruhezustand näherungsweise:
 
-Differenzansteuerung:
+$$
+I_{C1,Q}=I_{C2,Q}=I_{C,Q}
+$$
 
-In einem idealen Differenzverstärker fließt während des gesamten Betriebs derselbe Emitterstrom Ic1 + Ic2 = Ie.
+Der Gesamtstrom durch den gemeinsamen Emitterzweig beträgt ungefähr:
 
-Der Arbeitspunkt der Emitterspannung wurde auf Ue = - 0,63 V eingestellt. Dadurch erhalten wir an beiden Transistoren im Ruhezustand eine Ube von 0,63 V und im idealfall fließen
-an beiden Transistoren dieselben Kollektorströme. 
-Angenommen wir legen nun den nichtinvertierenden Eingang ein Signal von 20 mV an und an Q2 ein Signal von 50 mV.
-Das Signal Q2 erhöht nun diesen Emitterstrom, das Signal Q1 ist jedoch 30 mV kleiner.
-Daher sinkt Ube von Q1 während Ube von Q2 steigt beide Signale sind quasi invertiert.
-Wenn das Signal von Q2 jedoch abfällt auf ein negatives Potential dann ist das Signal von Q1 größer als das von Q2.
-Dadurch ist Ube von Q1 größer und Ic steigt.
+$$
+I_T=I_{E1,Q}+I_{E2,Q}\approx 2I_{C,Q}
+$$
 
-Da während des gesamten idealen Betriebs Ie gleich bleiben muss teilt sich der Strom immer zwischen den Transistoren auf.
-Wenn Q1 leitfähiger ist wie Q2 fließt ein größerer Strom über Q1 und über Q2 wird er kleiner.
-Wenn Q2 leitfähiger ist wie Q1 fließt ein größerer Strom über Q2 und über Q1 wird er kleiner.
+Die Kollektorspannung ergibt sich aus der Versorgungsspannung, dem Kollektorstrom und dem Kollektorwiderstand:
 
-Der Strom der fließt wenn Q1 leitfähiger ist, ist aber genauso groß wie der Strom wenn Q2 leitfähiger ist.
-Die beiden Arbeitswiderstände Rc sind auch gleich groß, daher sind die Output Signale bei unsymetrischer Auskopplung identisch jedoch invertiert.
+$$
+U_{C,Q}=V_{CC}-I_{C,Q}R_C
+$$
 
-Differenz zwischen den beiden Signalen wenn Q1 größer ist oder Q2 bleibt jedoch immer bei 30 mV.
-Dadurch stehen die Strom unterschiede trotzdem in einem Verhältniss zu der differenz und OUT1 = OUT2 = UIn.diff * ß
+Daraus folgt für den Kollektorwiderstand:
 
+$$
+R_C=\frac{V_{CC}-U_{C,Q}}{I_{C,Q}}
+$$
+
+Für einen möglichst großen, annähernd symmetrischen Ausgangshub wird $U_{C,Q}$ ungefähr zwischen der oberen und unteren Grenze des Kollektors gewählt. Die untere Grenze liegt näherungsweise bei:
+
+$$
+U_{C,\min}\approx U_{E,Q}+U_{CE,\text{sat}}
+$$
+
+Die obere Grenze liegt nahe der positiven Versorgungsspannung:
+
+$$
+U_{C,\max}\approx V_{CC}
+$$
+
+Damit ergibt sich als grobe Wahl für den Kollektor-Ruhewert:
+
+$$
+U_{C,Q}\approx\frac{U_{C,\min}+U_{C,\max}}{2}
+$$
+
+Die Emitterspannung im Ruhezustand ist:
+
+$$
+U_{E,Q}=U_{B,Q}-U_{BE,Q}
+$$
+
+Bei einem gemeinsamen Emitterwiderstand $R_E$ zur negativen Versorgung $-V_{EE}$ gilt:
+
+$$
+R_E=\frac{U_{E,Q}-(-V_{EE})}{I_T}
+=\frac{U_{E,Q}+V_{EE}}{I_T}
+$$
+
+Der Kollektor-Ruhewert $U_{C,Q}$ ist die Spannung des Kollektors gegen Masse. Die Kollektor-Emitter-Spannung lautet:
+
+$$
+U_{CE,Q}=U_{C,Q}-U_{E,Q}
+$$
+
+### Differenzansteuerung
+
+Die Differenzeingangsspannung ist die Spannungsdifferenz zwischen den beiden Basen:
+
+$$
+u_d=u_{B1}-u_{B2}
+$$
+
+Die Gleichtakteingangsspannung ist der Mittelwert der beiden Eingangsspannungen:
+
+$$
+u_{cm}=\frac{u_{B1}+u_{B2}}{2}
+$$
+
+Da beide Emitter verbunden sind, gilt für die Basis-Emitter-Spannungen:
+
+$$
+u_{BE1}-u_{BE2}=u_{B1}-u_{B2}=u_d
+$$
+
+Liegt die Basis von Q1 höher als die Basis von Q2, ist $u_{BE1}$ größer. Q1 übernimmt mehr Strom, während der Strom durch Q2 sinkt. Dadurch fällt an $R_{C1}$ eine größere Spannung ab und die Kollektorspannung von Q1 sinkt. Am Kollektor von Q2 steigt die Spannung.
+
+Bei umgekehrter Eingangsdifferenz tauschen die Transistoren ihre Rollen. Der Gesamtstrom bleibt bei einer idealen Schwanzstromquelle ungefähr konstant:
+
+$$
+I_{E1}+I_{E2}=I_T
+$$
+
+Für große Stromverstärkung gilt näherungsweise:
+
+$$
+I_{C1}+I_{C2}\approx I_T
+$$
+
+Bei einem gemeinsamen Emitterwiderstand statt einer idealen Stromquelle kann sich der Gesamtstrom durch Gleichtaktsignale etwas ändern.
+
+### Ausgangssignale und Spannungsverstärkung
+
+Für kleine Signale, gleiche Transistoren und gleiche Kollektorwiderstände ergeben sich an den einzelnen Kollektoren näherungsweise gleich große, gegenphasige Signaländerungen:
+
+$$
+\Delta u_{C1}\approx-\frac{g_mR_C}{2}u_d
+$$
+
+$$
+\Delta u_{C2}\approx+\frac{g_mR_C}{2}u_d
+$$
+
+Die Transkonduktanz $g_m$ hängt vom Kollektor-Ruhestrom ab:
+
+$$
+g_m=\frac{I_{C,Q}}{U_T}
+$$
+
+Dabei ist $U_T$ die Temperaturspannung; bei Raumtemperatur beträgt sie ungefähr $25{,}9\,\text{mV}$.
+
+Wird die Ausgangsspannung zwischen den beiden Kollektoren gemessen, addieren sich die gegenphasigen Signaländerungen:
+
+$$
+\Delta u_{C2}-\Delta u_{C1}\approx g_mR_Cu_d
+$$
+
+Die Kollektorsignale schwingen um ihre jeweiligen Ruhewerte. Der mögliche Spannungshub wird durch die Versorgungsspannungen und den notwendigen Abstand zur Sättigung begrenzt.
 
 Dimensionierung/ Layout:
 
