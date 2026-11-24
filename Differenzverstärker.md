@@ -38,6 +38,8 @@ Da die Basis des rechten Zweigs auf Signalmasse liegt und die Ansteuerung am Emi
 
 Eine vergleichbare Arbeitsweise ergibt sich, wenn links die Basis des K1 auf Masse liegt und die Ansteuerung an der Basis von K2 erfolgt. 
 
+Berechnungen:
+
 
 
 Dimensionierung/ Layout:
