@@ -48,7 +48,7 @@ $I_{C9} \approx I_{C10} + I_{B3} + I_{B4}$
 
 Q10 und Q11 legen zusammen mit R4 und R5 den Strom der Konstantstromsenke fest.
 Bei der Dimensionierung wird berücksichtigt, dass am gemeinsamen Basisknoten von Q3 und Q4 Basisstrom benötigt wird.
-Deshalb muss der von Q9 gelieferte Strom nicht allein den Strom für die Eingangsstufe liefern; die Ströme von Q9 und Q10 bestimmen gemeinsam die Strombilanz an diesem Knoten.
+Deshalb muss der von Q9 gelieferte Strom nicht allein den Strom für die Eingangsstufe liefern; die Ströme von Q9 Q3 und Q4 bestimmen gemeinsam die Strombilanz an diesem Knoten.
 
 Die Schaltung wirkt außerdem als Rückkopplung für den Arbeitspunkt.
 Steigt der Strom in einem Zweig der Eingangsstufe, steigt auch der von Q8 erfasste Strom und damit näherungsweise der von Q9 gespiegelte Strom.
