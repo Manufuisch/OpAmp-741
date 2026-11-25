@@ -10,7 +10,7 @@ Die Schaltung zeichnet sich durch eine Spannungsverstärkung = 0 aus, dafür bie
 - **Der Ausgangskondensator $C_{out}$** lässt das Wechselspannungssignal zur Last durch und hält den Gleichspannungs-Arbeitspunkt vom Ausgang fern.
 
 Das Wechselspannungssignal wird an der Basis angelegt, bei einem steigenden Signalverlauf steigt auch der Kollektorstrom.
-Dieser steigt so lange bis Ube wieder den eingestellten Arbeitspunkt erreicht.
+Dieser steigt so lange bis Ube wieder den Arbeitspunkt erreicht (~Ube = 0,7V).
 Dadurch ist das Ausgangssignal Uout = Uin - Ube und die Spannungsverstärkung = 1.
 
 Die Kollektorschaltung besitzt einen kleinen Eingangswiderstand aber einen großen Ausgangswiderstand und wird daher auch als Impedanzwandler bezeichnet.
