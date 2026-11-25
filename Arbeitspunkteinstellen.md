@@ -158,6 +158,17 @@ $$
 Da der Transitor ein nichtlineares Bauelement ist, wird eine genaue Analyse des
 Arbeitspunktes grafisch durchgeführt.
 
-<img width="384" height="528" alt="Shit" src="https://github.com/user-attachments/assets/0376c3ab-6a7d-412b-a409-b10ec9e5622e" />
+<img width="457" height="280" alt="Shit" src="https://github.com/user-attachments/assets/45609f32-ef32-440a-a6ed-fa71624b58e6" />
 
+Für die Analyse des Arbeitspunktes wird die Schaltung für ug(t) = 0 betrachtet.
+Zur Ermittlung des Arbeitspunktes des Transistors zeichnet man die Generatorkennlinie des
+Eingangskreises (Arbeitsgerade für US1 und R1) in das Eingangskennlinienfeld, die
+Generatorkennlinie des Ausgangskreises (Arbeitsgerade für US2 und R2) in das
+Ausgangskennlinienfeld des Transistors ein.
+Der Schnittpunkt von Generatorkennlinie und Transistorkennlinie im Eingangskennlinienfeld
+ergibt den Arbeitspunkt im Eingangskreis (IB und UBE).
+Mit Hilfe der Arbeits-Übertragungskennlinie (siehe Anhang A, Abschnitt A.5.3.2) kann
+dieser Arbeitspunkt auf die Generatorkennlinie im Ausgangskennlinienfeld übertragen und
+damit der Arbeitspunkt im Ausgangskreis ermittelt werden (IC und UCE).
 
+<img width="691" height="538" alt="Shit" src="https://github.com/user-attachments/assets/3839e9e0-cb57-461c-b3b4-4772560211d1" />
