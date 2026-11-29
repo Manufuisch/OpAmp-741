@@ -8,4 +8,16 @@ T18 liefert die Basisströme für den Stromspiegel, dadurch wird so wenig Strom 
 Der Refferenzweig des Stromspiegels bezieht sich auf den fließenden Strom im nichtinvertierenden Signalzweig des Differenzverstärkers.
 Dadurch stellt der Transistor T6 sich als Differenzimpedanz ein, fließen unterschiedliche Ströme zwischen den zweigen, versucht T6 den von T5 gespiegelten Strom zu übernehmen.
 Dadurch stellt sich eine kleinere oder größere Eingangsimpedanz im Kollektor-Emitter-Zweig von T6 ein und eine dementsprechend große Differenzverstärkung < 1. 
-Das bedeutet die Schaltung verwendet eine 
+Das bedeutet die Schaltung verwendet eine symetrische Auskopplung.
+
+R1 und R3 sind für die lokale Gegenkopplung von T5 und T6 zuständig. 
+Da die beiden Transistoren nicht beide Baugleich sind und auch Temperaturschwankungen zu einer änderung von Ic führen können werden diese Gegenkopplungswiderstände verwendet.
+Steigt an T5 dessen Kollektorstrom dadurch auch die Emitterspannung, diese Spannung wird solange größer bis Ue - Ub = Ube-Arbeitspunkt.
+Das stabilisiert die Transistoren gegen ungewollte Stromschwankungen.
+
+R2 ist nötig um den Arbeitspunkt des Stromspiegels stabil zu halten.
+Zusammen mit der Kollektor-Emitter-Strecke des Transistors T18 bildet er eine Art Spannungsteiler aus Widerstand und Impedanz.
+Dadurch ist dessen Querstrom I2 ein Strompuffer durch diesen fließt um ein vielfaches mehr Strom als der Basisstrom durch T5 und T6.
+Dieses verhalten ist wichtig zur Arbeitspunkteinstellung des Stromspiegels ohne R2 würde im Ruhezustand fast keine Basisspannung Ub anliegen und es würde zu Übernahmeverzerrung um den Nulldruchgang im Betrieb kommen.
+R2 sorgt dafür, dass der Stromspiegel auch im Leerlauf leicht Vorgespannt ist und im aktiven bereich arbeitet.
+
