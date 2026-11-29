@@ -1,0 +1,11 @@
+Der Stromspiegel aus T5 und T6 agiert als aktive Last für die Differenzstufe.
+
+Damit kann man diese verschaltung des Stromspiegels und der Differenzstufe auch als eine Art Kollektorschaltung sehen.
+Anstatt von Widerstände werden hier aber die Transstoren als aktive Lasten verwendet der hauptgrund davon ist, dass Transistoren im IC selbst, einfacher und platzsparrender sind.
+Widerstände in IC's benötigen viel Platz und sind schwerer herstellbar, daher wird versucht die anzahl der verbauten Widerstände so gering wie möglich zu halten.
+
+T18 liefert die Basisströme für den Stromspiegel, dadurch wird so wenig Strom wie möglich Strom des Signals entnommen und es bleibt möglichst unverzerrt.
+Der Refferenzweig des Stromspiegels bezieht sich auf den fließenden Strom im nichtinvertierenden Signalzweig des Differenzverstärkers.
+Dadurch stellt der Transistor T6 sich als Differenzimpedanz ein, fließen unterschiedliche Ströme zwischen den zweigen, versucht T6 den von T5 gespiegelten Strom zu übernehmen.
+Dadurch stellt sich eine kleinere oder größere Eingangsimpedanz im Kollektor-Emitter-Zweig von T6 ein und eine dementsprechend große Differenzverstärkung < 1. 
+Das bedeutet die Schaltung verwendet eine 
