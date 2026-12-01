@@ -1,7 +1,7 @@
 Der Stromspiegel aus T5 und T6 agiert als aktive Last für die Differenzstufe.
 
 Damit kann man diese verschaltung des Stromspiegels und der Differenzstufe auch als eine Art Kollektorschaltung sehen.
-Anstatt von Widerstände werden hier aber die Transstoren als aktive Lasten verwendet der hauptgrund davon ist, dass Transistoren im IC selbst, einfacher und platzsparrender sind.
+Anstatt von Widerstände werden hier aber die Transistoren als aktive Lasten verwendet der hauptgrund davon ist, dass Transistoren im IC selbst, einfacher und platzsparrender sind.
 Widerstände in IC's benötigen viel Platz und sind schwerer herstellbar, daher wird versucht die anzahl der verbauten Widerstände so gering wie möglich zu halten.
 
 T18 liefert die Basisströme für den Stromspiegel, dadurch wird so wenig Strom wie möglich Strom des Signals entnommen und es bleibt möglichst unverzerrt.
@@ -15,9 +15,9 @@ Da die beiden Transistoren nicht beide Baugleich sind und auch Temperaturschwank
 Steigt an T5 dessen Kollektorstrom dadurch auch die Emitterspannung, diese Spannung wird solange größer bis Ue - Ub = Ube-Arbeitspunkt.
 Das stabilisiert die Transistoren gegen ungewollte Stromschwankungen.
 
-R2 ist nötig um den Arbeitspunkt des Stromspiegels stabil zu halten.
-Zusammen mit der Kollektor-Emitter-Strecke des Transistors T18 bildet er eine Art Spannungsteiler aus Widerstand und Impedanz.
-Dadurch ist dessen Querstrom I2 ein Strompuffer durch diesen fließt um ein vielfaches mehr Strom als der Basisstrom durch T5 und T6.
-Dieses verhalten ist wichtig zur Arbeitspunkteinstellung des Stromspiegels ohne R2 würde im Ruhezustand fast keine Basisspannung Ub anliegen und es würde zu Übernahmeverzerrung um den Nulldruchgang im Betrieb kommen.
-R2 sorgt dafür, dass der Stromspiegel auch im Leerlauf leicht Vorgespannt ist und im aktiven bereich arbeitet.
+R2 wird verwendet um den Arbeitspunkt von T18 und damit indirekt die Basisströme von T5 und T6 einzustellen und zu stabilisieren.
+R2 ist zwar groß aber dennoch fließt durch ihn der größte Strom im vergleich zu den Basisströmen von T5 und T6.
+Daher ist er auch am meisten ausschlaggebend für die Emitterspannung von T18.
+Ube = Ub - Ue deswegen wird R2 verwendet um einen konkreten und stabielen Arbeitspunkt für T18 einzustellen.
+
 
