@@ -15,6 +15,14 @@ Da die beiden Transistoren nicht beide Baugleich sind und auch Temperaturschwank
 Steigt an T5 dessen Kollektorstrom dadurch auch die Emitterspannung, diese Spannung wird solange größer bis Ue - Ub = Ube-Arbeitspunkt.
 Das stabilisiert die Transistoren gegen ungewollte Stromschwankungen.
 
+Es ist ebenfalls eine Offset Calibration über die beiden gehäuse Pins möglich.
+Dafür wird ein 10kOhm Poti vor R1 und R3 parallel angeschlossen, der Schleifer wird gegen die negative Versorgungsspannung geschalten.
+Dadurch liegt jeweils ein weiterer Widerstand parallel zu R1 und R3, der Gesamtwiderstand der beiden Parallelschaltungen wird nicht sonderlich größer oder kleiner, solange R1 und R3 größer sind als die Poti Widerstände.
+Dies ermöglicht eine Feinjustierung, durch das minimale verkleinern oder vergrößern der Widerstände R1 und R3 verändert man auch das Stromverhältnis auf beiden seiten.
+Das ist gewolt aufgrund von Toleranzen der Transistoren und Widerständen können die beiden Zweigströme im Leerlauf trotzdem differenzen aufweisen.
+Mittels des Potis fügt man auf der einen seite etwas Strom hinzu und auf der andern seite verringert man ihn etwas.
+Dadruch ist es möglich diese Toleranzen einigermaßen auszugleichen.
+
 R2 wird verwendet um den Arbeitspunkt von T18 und damit indirekt die Basisströme von T5 und T6 einzustellen und zu stabilisieren.
 R2 ist zwar groß aber dennoch fließt durch ihn der größte Strom im vergleich zu den Basisströmen von T5 und T6.
 Daher ist er auch am meisten ausschlaggebend für die Emitterspannung von T18.
