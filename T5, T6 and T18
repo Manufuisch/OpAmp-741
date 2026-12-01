@@ -7,8 +7,8 @@ Widerstände in IC's benötigen viel Platz und sind schwerer herstellbar, daher 
 T18 liefert die Basisströme für den Stromspiegel, dadurch wird so wenig Strom wie möglich Strom des Signals entnommen und es bleibt möglichst unverzerrt.
 Der Refferenzweig des Stromspiegels bezieht sich auf den fließenden Strom im nichtinvertierenden Signalzweig des Differenzverstärkers.
 Dadurch stellt der Transistor T6 sich als Differenzimpedanz ein, fließen unterschiedliche Ströme zwischen den zweigen, versucht T6 den von T5 gespiegelten Strom zu übernehmen.
-Dadurch stellt sich eine kleinere oder größere Eingangsimpedanz im Kollektor-Emitter-Zweig von T6 ein und eine dementsprechend große Differenzverstärkung < 1. 
-Das bedeutet die Schaltung verwendet eine symetrische Auskopplung.
+Dadurch stellt sich eine kleinere oder größere Eingangsimpedanz im Kollektor-Emitter-Zweig von T6 ein und eine dementsprechend große invertierte Differenzverstärkung < 1. 
+Das bedeutet die Schaltung verwendet eine Art von symetrische Auskopplung.
 
 R1 und R3 sind für die lokale Gegenkopplung von T5 und T6 zuständig. 
 Da die beiden Transistoren nicht beide Baugleich sind und auch Temperaturschwankungen zu einer änderung von Ic führen können werden diese Gegenkopplungswiderstände verwendet.
